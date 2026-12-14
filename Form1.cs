@@ -1,0 +1,142 @@
+namespace VérnyomásnaplóFG
+{
+    using System.Diagnostics;
+    using System.IO;
+    using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
+
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void Systemmsg_Click(object sender, EventArgs e)
+        {
+            //test
+            Process.Start("notepad.exe", "logvalues");
+            //test
+        }
+
+        private void save_Click(object sender, EventArgs e)
+        {
+            if (Daynight.SelectedItem == null || textBox1.Text == "" || textBox2.Text == "" || textBox3.Text == "")
+            {
+                Systemmsg.Text = "Nincs meg minden kötelező információ!";
+            }
+            else
+            {
+                bool isSzisztolesValid = int.TryParse(textBox1.Text, out int szisztolesValue);
+                bool isDiasztolesValid = int.TryParse(textBox2.Text, out int diasztolesValue);
+                bool isPulseValid = int.TryParse(textBox3.Text, out int pulseValue);
+                bool aremedstaken = false;
+                if (Meds.CheckState == CheckState.Checked)
+                {
+                    aremedstaken = true;
+                }
+                string medsvalasz = "";
+                if (aremedstaken)
+                {
+                    medsvalasz = "vett be gyógyszereket";
+                }
+                else
+                {
+                    medsvalasz = "nem vett be gyógyszereket";
+                }
+                if (!isSzisztolesValid || !isDiasztolesValid || !isPulseValid)
+                {
+                    Systemmsg.Text = "A vérnyomás és a pulzus csak szám lehet!";
+                }
+                else
+                {
+                    Systemmsg.Text = "Sikeres adatmegadás";
+                    File.AppendAllText("measures.txt", $"A mérés ideje: {dateTimePicker1.Value},{Daynight.SelectedItem}, a vérnyomás: {szisztolesValue}/{diasztolesValue} és a pulzus: {pulseValue}, és {medsvalasz}.");
+                    File.AppendAllText("measures.txt", "\n");
+                    File.AppendAllText("logvalues.txt", $"{dateTimePicker1.Value};{Daynight.SelectedItem};{szisztolesValue};{diasztolesValue};{pulseValue};{aremedstaken} \n");
+                    save.Enabled = false;
+                }
+            }
+
+        }
+
+        private void log_Click(object sender, EventArgs e)
+        {
+            Process.Start("notepad.exe", "measures.txt");
+        }
+
+        private void szisztoles_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void diasztoles_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pulse_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Daynight_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Meds_CheckedChanged(object sender, EventArgs e)
+        {
+
+        }
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+            //szisz
+
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+            //disz
+        }
+
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+            //puls
+        }
+
+        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void New_Click(object sender, EventArgs e)
+        {
+            Meds.CheckState = CheckState.Indeterminate;
+            Daynight.SelectedItem = null;
+            textBox1.Text = "";
+            textBox2.Text = "";
+            textBox3.Text = "";
+            save.Enabled = true;
+        }
+
+        private void Report_Click(object sender, EventArgs e)
+        {
+            List<Elozomeresek> meresek = new List <Elozomeresek>();
+            StreamReader sr = new StreamReader("logvalues.txt");
+            while (!sr.EndOfStream)
+            {
+                meresek.Add(new Elozomeresek(sr.ReadLine()));
+            }
+            sr.Close();
+            for (int i = 0; i < meresek.Count; i++) 
+            {
+                string num = meresek[i].pulse;
+            }
+        }
+    }
+}
