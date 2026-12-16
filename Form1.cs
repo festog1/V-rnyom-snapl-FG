@@ -54,6 +54,9 @@ namespace VérnyomásnaplóFG
                     File.AppendAllText("measures.txt", "\n");
                     File.AppendAllText("logvalues.txt", $"{dateTimePicker1.Value};{Daynight.SelectedItem};{szisztolesValue};{diasztolesValue};{pulseValue};{aremedstaken} \n");
                     save.Enabled = false;
+                    save.BackColor = Color.Beige;
+                    Report.Enabled = true;
+                    Report.BackColor = Color.DarkOliveGreen;
                 }
             }
 
@@ -90,7 +93,16 @@ namespace VérnyomásnaplóFG
         }
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            BackColor = Color.Beige;
+            textBox1.BackColor = Color.BurlyWood;
+            textBox2.BackColor = Color.BurlyWood;
+            textBox3.BackColor = Color.BurlyWood;
+            Daynight.BackColor = Color.Chocolate;
+            log.BackColor = Color.DarkOliveGreen;
+            save.BackColor = Color.DarkOliveGreen;
+            Report.BackColor = Color.Beige;
+            Systemmsg.BackColor = Color.BurlyWood;
+            New.BackColor = Color.BurlyWood;
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -122,21 +134,61 @@ namespace VérnyomásnaplóFG
             textBox2.Text = "";
             textBox3.Text = "";
             save.Enabled = true;
+            save.BackColor = Color.DarkOliveGreen;
+            Report.Enabled = false;
+            Report.BackColor = Color.Beige;
         }
 
+        static List<Elozomeresek> meresek = new List<Elozomeresek>();
         private void Report_Click(object sender, EventArgs e)
         {
-            List<Elozomeresek> meresek = new List <Elozomeresek>();
+            
             StreamReader sr = new StreamReader("logvalues.txt");
-            while (!sr.EndOfStream)
+            if (meresek.Count == 0)
             {
-                meresek.Add(new Elozomeresek(sr.ReadLine()));
+                while (!sr.EndOfStream)
+                {
+                    meresek.Add(new Elozomeresek(sr.ReadLine()));
+                }
+                
+            }
+            else
+            {
+                string last = "";
+                while (!sr.EndOfStream)
+                { 
+                    last = sr.ReadLine();
+                }
+                meresek.Add(new Elozomeresek(last));
             }
             sr.Close();
+            Report.BackColor= Color.Beige;
+            Report.Enabled = false;
+            List <int> sises = [];
+            List <int> dises = [];
+            List <int> pulses = [];
             for (int i = 0; i < meresek.Count; i++) 
             {
-                string num = meresek[i].pulse;
+                string num = meresek[i].sis;
+                sises.Add(int.Parse(num));
+                num = meresek[i].dis;
+                dises.Add(int.Parse(num));
+                num = meresek[i].pulse;
+                pulses.Add(int.Parse(num));
             }
+            int avgs = 0;
+            int avgd = 0;
+            int avgp = 0;
+            for (int i = 0; i < meresek.Count; i++)
+            {
+                avgs += sises[i];
+                avgd += dises[i];
+                avgp += pulses[i];
+            }
+            avgs /= sises.Count;
+            avgd /= sises.Count;
+            avgp /= sises.Count;
+            Systemmsg.Text = $"Az átlagos vérnyomás {avgs}/{avgd} és a pulzus {avgp}";
         }
     }
 }

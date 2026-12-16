@@ -171,6 +171,7 @@
             // 
             // Report
             // 
+            Report.Enabled = false;
             Report.Location = new Point(582, 81);
             Report.Name = "Report";
             Report.Size = new Size(127, 52);
@@ -183,6 +184,9 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSize = true;
+            BackgroundImage = Properties.Resources.images;
+            BackgroundImageLayout = ImageLayout.Center;
             ClientSize = new Size(800, 451);
             Controls.Add(Report);
             Controls.Add(New);

@@ -21,12 +21,12 @@ namespace VérnyomásnaplóFG
         {
 
             string[]darabok = read.Split(';');
-            darabok[0] = time;
-            darabok[1] = day;
-            darabok[2] = sis;
-            darabok[3] = dis;
-            darabok[4] = pulse;
-            darabok[5] = meds;
+            time  = darabok[0];
+            day = darabok[1];
+            sis = darabok[2];
+            dis = darabok[3];
+            pulse = darabok[4];
+            meds = darabok[5];
         }
     }
 }
