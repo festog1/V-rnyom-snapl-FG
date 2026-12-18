@@ -15,6 +15,7 @@ namespace VérnyomásnaplóFG
         {
             //test
             Process.Start("notepad.exe", "logvalues");
+            Process.Start("notepad.exe", "report");
             //test
         }
 
@@ -188,7 +189,35 @@ namespace VérnyomásnaplóFG
             avgs /= sises.Count;
             avgd /= sises.Count;
             avgp /= sises.Count;
-            Systemmsg.Text = $"Az átlagos vérnyomás {avgs}/{avgd} és a pulzus {avgp}";
+            File.AppendAllText("report.txt",$"Az átlagos vérnyomás {avgs}/{avgd} és a pulzus {avgp}");
+            File.AppendAllText("report.txt", "\n");
+            if (meresek.Count >= 7) 
+            {
+                List<int> heti = new List<int>();
+                for (int i = 0; i < meresek.Count/7; i++)
+                {
+                    int weeks = 0;
+                    int weekd = 0;
+                    int weekp = 0;
+                    for (int j = 0; j < 7; j++)
+                    {
+                        weeks += sises[(i*7)+j];
+                        weekd += dises[(i * 7) + j];
+                        weekp += pulses[(i * 7) + j];
+                    }
+                    weeks /= 7;
+                    weekd /= 7;
+                    weekp /= 7;
+                    heti.Add(weeks);
+                    heti.Add(weekd);
+                    heti.Add(weekp);
+                }
+                for (int i = 0; i < heti.Count/3; i++)
+                {
+                    File.AppendAllText("report.txt", $"A {i}. heti átlag: {heti[(i*3) + 0]}/{heti[(i * 3) + 1]} @ {heti[(i * 3) + 2]}");
+                    File.AppendAllText("report.txt","\n");
+                }
+            }
         }
     }
 }
